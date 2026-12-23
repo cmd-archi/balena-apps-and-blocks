@@ -1,0 +1,8 @@
+balena-apps-and-blocks
+Copyright 2026 cmd-archi
+https://github.com/cmd-archi/balena-apps-and-blocks
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Each component builds on other open-source projects, which keep their own licences
+and owners. The NOTICE file in each folder lists them.

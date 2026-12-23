@@ -1,0 +1,21 @@
+# Secrets. Never commit these.
+.env
+.env.*
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+registry-secrets*
+
+# The owner's own artwork. It is uploaded to GitHub by hand
+/.github/*.png
+
+# Made by builds and editors
+.DS_Store
+*.log
+coverage.out
+/fleet-schedule/fleet-schedule
+__pycache__/
+.idea/
+.vscode/

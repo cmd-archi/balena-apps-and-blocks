@@ -1,0 +1,10 @@
+name: Idea for an app or block
+description: What should we build next?
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: What problem do you run into on your fleet?}
+    validations: {required: true}
+  - type: input
+    id: tool
+    attributes: {label: Is there an open-source tool that solves it?}

@@ -1,0 +1,19 @@
+version: "2.4"
+
+services:
+  fleet-schedule:
+    build: .
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    volumes:
+      - fleet-schedule-data:/data
+    labels:
+      # Lets it reboot the device, restart services and set a tag in the dashboard.
+      io.balena.features.supervisor-api: "1"
+
+volumes:
+  fleet-schedule-data: {}

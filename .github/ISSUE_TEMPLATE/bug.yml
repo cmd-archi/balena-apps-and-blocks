@@ -1,0 +1,20 @@
+name: Something does not work
+description: Tell us what happened
+body:
+  - type: markdown
+    attributes:
+      value: Found a security problem? Please do not post it here. See SECURITY.md.
+  - type: input
+    id: component
+    attributes: {label: Which block?, placeholder: "fleet-schedule"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, and what did you expect?}
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes: {label: Device type and balenaOS version, placeholder: "Raspberry Pi 5, balenaOS 9.4.3"}
+  - type: textarea
+    id: logs
+    attributes: {label: Logs, description: Remove passwords and device IDs first, render: text}

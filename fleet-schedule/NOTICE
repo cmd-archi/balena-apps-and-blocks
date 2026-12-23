@@ -1,0 +1,9 @@
+fleet-schedule, part of balena-apps-and-blocks
+Copyright 2026 cmd-archi
+https://github.com/cmd-archi/balena-apps-and-blocks
+
+Licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+It builds on the Go standard library (BSD-3-Clause) and Google's distroless image (Apache-2.0).
+Those parts keep their own licences and owners.

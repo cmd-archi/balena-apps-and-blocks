@@ -1,0 +1,18 @@
+# Opens a pull request when a base image, Go library or GitHub action has a new version.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories: ["/fleet-schedule"]
+    schedule: {interval: weekly}
+    groups:
+      images: {patterns: ["*"]}
+  - package-ecosystem: gomod
+    directories: ["/fleet-schedule"]
+    schedule: {interval: weekly}
+    groups:
+      go: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      actions: {patterns: ["*"]}

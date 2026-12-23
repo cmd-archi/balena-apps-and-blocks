@@ -1,0 +1,65 @@
+name: fleet-schedule
+type: sw.block
+version: 0.1.2
+description: Updates, reboots and restarts only at the times you choose, in local time, even when offline. No API key
+post-provisioning: |
+  Push a release at 3 in the afternoon and balena installs it at 3 in the afternoon, in the
+  middle of someone's working day. With this block, the device downloads the release straight
+  away but waits until night to switch over.
+
+  You decide when with variables in the dashboard, for a whole fleet or for one device:
+
+  - `TIMEZONE` = `Europe/London`
+  - `UPDATE_WINDOW` = `Mon-Fri 02:00-05:00`
+  - `REBOOT_AT` = `Sun 03:00`
+  - `RESTART_AT` = `my-app 04:00`
+
+  A tag on each device then shows what is coming:
+  `updates wait until Tue 5 Jan 02:00, next reboot Sun 10 Jan 03:00`.
+
+  The clock runs on the device, so the schedule holds when the internet is down. It needs no API
+  key. It holds updates with balena's own update lock, and if another service has a lock because
+  it is busy, a reboot waits for it.
+
+  ## Add it
+
+  ```yaml
+  services:
+    fleet-schedule:
+      image: bh.cr/cmd_archi_dev/fleet-schedule-aarch64
+      restart: always
+      cap_drop:
+        - ALL
+      volumes:
+        - fleet-schedule-data:/data
+      labels:
+        io.balena.features.supervisor-api: "1"
+
+  volumes:
+    fleet-schedule-data: {}
+  ```
+
+  On a PC or Intel NUC, write `fleet-schedule-amd64` instead of `fleet-schedule-aarch64`. Nothing is held back until you set a variable.
+
+  ## Good to know
+
+  Updates of balenaOS itself ignore update locks, so this cannot schedule those.
+
+  All settings, how it works and what to do if it does not: [fleet-schedule on GitHub](https://github.com/cmd-archi/balena-apps-and-blocks/tree/main/fleet-schedule)
+joinable: false
+assets:
+  repository:
+    type: blob.asset
+    data:
+      url: https://github.com/cmd-archi/balena-apps-and-blocks
+  logo:
+    type: blob.asset
+    data:
+      url: https://raw.githubusercontent.com/cmd-archi/balena-apps-and-blocks/main/fleet-schedule/logo.svg
+data:
+  defaultDeviceType: raspberrypi4-64
+  supportedDeviceTypes:
+    - raspberrypi4-64
+    - raspberrypi5
+    - generic-aarch64
+    - generic-amd64
