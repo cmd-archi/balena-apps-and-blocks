@@ -1,0 +1,65 @@
+name: data-meter
+type: sw.block
+version: 0.1.0
+description: Shows how much internet data each service uses, and warns you before the SIM card runs out
+post-provisioning: |
+  A device on a SIM card used 5 GB this month and you have no idea which service did it. This
+  block counts the internet data of each one and puts the answer on the device's page in your
+  dashboard:
+
+  `1.2 GB of 5.0 GB (camera 900 MB, my-app 180 MB, everything else 120 MB)`
+
+  Set `MONTHLY_LIMIT` to `5GB` and `WEBHOOK_URL` to a Slack or Discord address, and you get a
+  message at 80% and again at 100%, while there is still time to do something about it. If the
+  device is offline at that moment, the message is sent once it is back.
+
+  Traffic between your own containers is not counted, because it costs nothing. The block looks
+  at the size and address of each packet, never at what is inside.
+
+  ## Add it
+
+  ```yaml
+  services:
+    data-meter:
+      image: bh.cr/cmd_archi_dev/data-meter-aarch64
+      restart: always
+      network_mode: host
+      pid: host
+      cap_drop:
+        - ALL
+      cap_add:
+        - NET_RAW
+      volumes:
+        - data-meter-data:/data
+      labels:
+        io.balena.features.supervisor-api: "1"
+
+  volumes:
+    data-meter-data: {}
+  ```
+
+  On a PC or Intel NUC, write `data-meter-amd64` instead of `data-meter-aarch64`. It starts counting without any settings.
+
+  ## Good to know
+
+  It counts and warns, but does not cut anything off. Your provider's own count is the one on the
+  bill, and can differ by a few percent.
+
+  All settings, how it works and what to do if it does not: [data-meter on GitHub](https://github.com/cmd-archi/balena-apps-and-blocks/tree/main/data-meter)
+joinable: false
+assets:
+  repository:
+    type: blob.asset
+    data:
+      url: https://github.com/cmd-archi/balena-apps-and-blocks
+  logo:
+    type: blob.asset
+    data:
+      url: https://raw.githubusercontent.com/cmd-archi/balena-apps-and-blocks/main/data-meter/logo.svg
+data:
+  defaultDeviceType: raspberrypi4-64
+  supportedDeviceTypes:
+    - raspberrypi4-64
+    - raspberrypi5
+    - generic-aarch64
+    - generic-amd64

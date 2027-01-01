@@ -22,6 +22,9 @@ Fixes are made on the newest version only.
 **fleet-schedule** needs no API key and opens no port. It asks balena's supervisor on the same
 device to reboot it, restart services and set a tag.
 
+**data-meter** needs no API key and opens no port. It shares the device's network and sees the
+size and address of each packet, because that is what it counts. It never reads what is inside.
+
 ## What this does not protect against
 
 - **Someone holding the device.** They can take out the storage and read it. Balena offers

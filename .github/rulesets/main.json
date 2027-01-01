@@ -53,6 +53,10 @@
           {
             "context": "fleet-schedule-test",
             "integration_id": 15368
+          },
+          {
+            "context": "data-meter-test",
+            "integration_id": 15368
           }
         ]
       }

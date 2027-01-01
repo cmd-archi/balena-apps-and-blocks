@@ -1,0 +1,25 @@
+version: "2.4"
+
+services:
+  data-meter:
+    build: .
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Lets it see the size and address of each packet.
+    cap_add:
+      - NET_RAW
+    read_only: true
+    # See the device's real network, and which service each address belongs to.
+    network_mode: host
+    pid: host
+    volumes:
+      - data-meter-data:/data
+    labels:
+      # Lets it set tags in the dashboard, and look up your services' names.
+      io.balena.features.supervisor-api: "1"
+
+volumes:
+  data-meter-data: {}

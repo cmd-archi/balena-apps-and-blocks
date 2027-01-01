@@ -15,6 +15,7 @@ registry-secrets*
 .DS_Store
 *.log
 coverage.out
+/data-meter/data-meter
 /fleet-schedule/fleet-schedule
 __pycache__/
 .idea/

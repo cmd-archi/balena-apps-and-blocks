@@ -2,12 +2,12 @@
 version: 2
 updates:
   - package-ecosystem: docker
-    directories: ["/fleet-schedule"]
+    directories: ["/data-meter", "/fleet-schedule"]
     schedule: {interval: weekly}
     groups:
       images: {patterns: ["*"]}
   - package-ecosystem: gomod
-    directories: ["/fleet-schedule"]
+    directories: ["/data-meter", "/fleet-schedule"]
     schedule: {interval: weekly}
     groups:
       go: {patterns: ["*"]}
